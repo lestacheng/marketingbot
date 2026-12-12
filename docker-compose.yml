@@ -1,0 +1,26 @@
+services:
+  lumen:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: lumen-dev
+    # Dev server + background scheduler loop, so scheduled posts publish with no browser open.
+    command: ["sh", "scripts/dev-with-scheduler.sh"]
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - lumen_node_modules:/app/node_modules
+      - lumen_next:/app/.next
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=development
+      - WATCHPACK_POLLING=true
+    env_file:
+      - path: .env.local
+        required: false
+    restart: unless-stopped
+
+volumes:
+  lumen_node_modules:
+  lumen_next:
